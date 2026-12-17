@@ -1,0 +1,8 @@
+.git
+*.md
+docker-compose.yml
+node_modules
+__pycache__
+*.pyc
+.envdocker/.env
+.env

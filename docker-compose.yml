@@ -1,0 +1,50 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: sage_edu_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USER:?falta DB_USER no .env}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?falta DB_PASSWORD no .env}
+      POSTGRES_DB: ${DB_NAME:?falta DB_NAME no .env}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - sage_edu-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  tryton:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sage_edu_tryton
+    restart: unless-stopped
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: ${DB_NAME}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?falta ADMIN_PASSWORD no .env}
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+    ports:
+      - "${TRYTON_PORT}:8000"
+    volumes:
+      - tryton_data:/app/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - sage_edu-net
+
+volumes:
+  postgres_data:
+  tryton_data:
+
+networks:
+  sage_edu-net:
+    driver: bridge

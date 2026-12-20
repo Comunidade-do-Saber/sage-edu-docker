@@ -1,6 +1,6 @@
 #!/bin/bash
 set -e
-CONF=/app/trytond.conf
+CONF=/tmp/trytond.conf
 
 echo "⏳ Waiting for PostgreSQL at $DB_HOST:$DB_PORT..."
 while ! nc -z "$DB_HOST" "$DB_PORT"; do

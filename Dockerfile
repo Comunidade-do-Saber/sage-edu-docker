@@ -34,11 +34,11 @@ RUN pip install --upgrade pip && \
 
 # Install SAGE Edu Modules
 RUN pip install akademy-party~=8.0.0 \
-    akademy-company>=8.0.0 \
-    akademy-classe>=8.0.0 \
-    akademy-classe-evaluation>=8.0.0 \
-    akademy-matriculation>=8.0.0 \
-    akademy-matriculation-confirmation>=8.0.0
+    akademy-company~=8.0.0 \
+    akademy-classe~=8.0.0 \
+    akademy-classe-evaluation~=8.0.0 \
+    akademy-matriculation~=8.0.0 \
+    akademy-matriculation-confirmation~=8.0.0
 
 # Download and extract Tryton SAO (Frontend)
 RUN wget https://downloads.tryton.org/8.0/tryton-sao-8.0.0.tgz && \

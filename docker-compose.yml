@@ -1,6 +1,6 @@
 services:
   postgres:
-    image: postgres:15
+    image: postgres:17
     container_name: sage_edu_postgres
     restart: unless-stopped
     environment:
@@ -9,13 +9,15 @@ services:
       POSTGRES_DB: ${DB_NAME:?falta DB_NAME no .env}
     volumes:
       - postgres_data:/var/lib/postgresql/data
+      - ./sage-edu/database:/docker-entrypoint-initdb.d:ro
     networks:
       - sage_edu-net
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
-      interval: 5s
+      interval: 10s
       timeout: 5s
-      retries: 5
+      retries: 30
+      start_period: 60s
 
   tryton:
     build:
@@ -29,8 +31,6 @@ services:
       DB_USER: ${DB_USER}
       DB_PASSWORD: ${DB_PASSWORD}
       DB_NAME: ${DB_NAME}
-      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?falta ADMIN_PASSWORD no .env}
-      ADMIN_EMAIL: ${ADMIN_EMAIL}
     ports:
       - "${TRYTON_PORT}:8000"
     volumes:

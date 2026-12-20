@@ -2,7 +2,7 @@
 
 **Module:** AMS, SMS & EIS  
 **Version:** 2.0.x  
-**Tryton:**: 8.0.x
+**Tryton:** 8.0.x
 
 
 ---
@@ -117,8 +117,42 @@ If you encounter any errors or require technical support, please contact us thro
 
 
 ### 🐳 Quick Start with Docker (Recommended)
+
+**Requirements:** Docker and Docker Compose.
+
 ```bash
 git clone https://github.com/comunidade-do-saber/sage-edu-docker.git
 cd sage-edu-docker
 docker compose up -d
 ```
+
+Edit `.env.example` to `.env` and set your own passwords (letters and numbers only).
+
+Build and start:
+
+```bash
+docker compose up -d --build
+```
+
+The first start takes a few minutes (database setup, module activation and
+country/currency import). Follow the progress with:
+
+```bash
+docker compose logs -f tryton
+```
+
+When you see `Running on http://...:8000`, open **http://localhost:8000** and sign in:
+
+### 🔧 Useful commands
+
+```bash
+docker compose down        # stop (keeps data)
+docker compose down -v     # stop and DELETE all data
+docker compose logs -f     # view logs
+```
+
+### 🔒 Security notes
+
+- `This was not designed to run in production.`
+- Change the default passwords before exposing the system outside your machine.
+- Use HTTPS (e.g. a reverse proxy) in production.
